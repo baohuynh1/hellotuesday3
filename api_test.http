@@ -1,0 +1,29 @@
+### 1. Tạo giảng viên
+POST http://localhost:8080/instructors
+Content-Type: application/json
+
+{ "name": "Nguyen Van A", "email": "a@example.com" }
+
+### 2. Tạo khóa học (dùng id giảng viên vừa tạo, ví dụ id=1)
+POST http://localhost:8080/courses
+Content-Type: application/json
+
+{ "title": "Spring Boot JPA", "status": "DRAFT", "instructorId": 1 }
+
+### 3. Cập nhật trạng thái khóa học (id=1) thành PUBLISHED
+PUT http://localhost:8080/courses/1
+Content-Type: application/json
+
+{ "title": "Spring Boot JPA", "status": "PUBLISHED", "instructorId": 1 }
+
+### 4. Tạo sinh viên
+POST http://localhost:8080/students
+Content-Type: application/json
+
+{ "name": "Tran Thi B", "email": "b@example.com" }
+
+### 5. Gắn sinh viên (id=1) vào khóa học (id=1)
+POST http://localhost:8080/students-enrollments
+Content-Type: application/json
+
+{ "studentId": 1, "courseId": 1 }
